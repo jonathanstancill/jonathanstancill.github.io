@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuel-line pressure-loss calculator | Jonathan Stancill</title>
+<meta name="description" content="Python and MATLAB pressure-loss analysis for a tank-to-injector fuel line using Darcy-Weisbach friction and the 3K fitting method, with the equations, original code, an in-browser calculator and known limits.">
+<meta name="theme-color" content="#f3f5f6">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="page head-inner">
+<a class="brand" href="../index.html">Jonathan Stancill</a>
+<nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../resume.pdf">Résumé</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+
+<div class="proj-head"><div class="page">
+<p class="crumb"><a href="../index.html#work">All projects</a></p>
+<h1>Fuel-line pressure-loss calculator</h1>
+<p class="dek">How much pressure does the fuel lose between the tank and the injector? I wrote Python and MATLAB programs to estimate it for GT Supersonics' afterburner fuel system.</p>
+<dl class="titleblock">
+<div><dt>Context</dt><dd>GT Supersonics afterburner fuel system</dd></div>
+<div><dt>Contribution</dt><dd><span class="scope scope-solo">Solo (the code)</span></dd></div>
+<div><dt>Languages</dt><dd>Python, MATLAB</dd></div>
+<div><dt>Status</dt><dd>Engineering analysis · example inputs</dd></div>
+</dl>
+</div></div>
+
+<div class="proj-body"><div class="page">
+
+<h2>Why the number matters</h2>
+<div class="prose">
+<p>The afterburner needs fuel pushed from a tank, through pipe and fittings, to an injector. Every bit of pressure lost on the way is pressure the tank has to supply, so the line losses feed straight into the tank's charging pressure. The design objective was 10 seconds of burn at low system weight, and a higher charging pressure means a heavier tank.</p>
+<p>My calculation estimates that loss, and it informed tank requirements and charging-pressure decisions. The fuel system and its requirements belong to the team. The code is mine.</p>
+</div>
+
+<h2>The method</h2>
+<div class="prose">
+<p>I treat the line as one long straight pipe plus a set of fittings, and add up the head lost in each.</p>
+<p><strong>Straight pipe</strong> uses the Darcy&ndash;Weisbach equation, where <em>f</em> is the Darcy friction factor, <em>L</em> the pipe length, <em>D</em> the inner diameter, <em>V</em> the average velocity and <em>g</em> gravitational acceleration:</p>
+</div>
+<div class="eq"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>f</mi></msub><mo>=</mo><mi>f</mi><mtext> </mtext><mfrac><mi>L</mi><mi>D</mi></mfrac><mtext> </mtext><mfrac><msup><mi>V</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>g</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">h_f = f\,\frac{L}{D}\,\frac{V^2}{2g}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3715em;vertical-align:-0.8804em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<div class="prose">
+<p><strong>Fittings</strong> use the 3K method. Each fitting type has three coefficients, <i>K</i><sub>1</sub>, <i>K</i><sub>&infin;</sub> and <i>K</i><sub>d</sub>. <i>D</i><sub>n</sub> is the nominal pipe diameter in inches, and Re is the Reynolds number:</p>
+</div>
+<div class="eq"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>K</mi><mo>=</mo><mfrac><msub><mi>K</mi><mn>1</mn></msub><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow></mfrac><mo>+</mo><msub><mi>K</mi><mi mathvariant="normal">∞</mi></msub><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>K</mi><mi>d</mi></msub><msubsup><mi>D</mi><mi>n</mi><mn>0.3</mn></msubsup></mfrac><mo fence="true">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"/><msub><mi>h</mi><mi>m</mi></msub><mo>=</mo><mi>K</mi><mtext> </mtext><mfrac><msup><mi>V</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>g</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">K = \frac{K_1}{\mathrm{Re}} + K_\infty\left(1 + \frac{K_d}{D_n^{0.3}}\right), \qquad h_m = K\,\frac{V^2}{2g}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">Re</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">∞</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.453em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.3</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.933em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3715em;vertical-align:-0.8804em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<div class="prose">
+<p><strong>Total.</strong> I sum the head losses and convert to pressure with the fluid density <i>&rho;</i>:</p>
+</div>
+<div class="eq"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>P</mi><mo>=</mo><mi>ρ</mi><mtext> </mtext><mi>g</mi><mrow><mo fence="true">(</mo><msub><mi>h</mi><mi>f</mi></msub><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>h</mi><mrow><mi>m</mi><mo separator="true">,</mo><mi>i</mi></mrow></msub><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta P = \rho\, g \left( h_f + \sum_i h_{m,i} \right)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.0277em;vertical-align:-1.2777em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">(</span></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size4">)</span></span></span></span></span></span></span></div>
+
+<h2>The code</h2>
+<div class="prose">
+<p>Both versions have the same structure: one function for straight-pipe head loss, one for 3K fitting head loss, and a main function that sums them. Here are the two helper functions from the Python file, unchanged:</p>
+</div>
+<pre class="code"><code>#% Use Darcy-Weisbach equation for straight pipe head loss
+def sDrop(grav, fDarcy, pipeLen, innerDiam, avgVel):
+    straightDrop = fDarcy * (pipeLen / innerDiam) * ((avgVel ** 2) / (2 * grav))
+    return straightDrop
+
+
+
+
+#% Use 3K method to find fitting head loss
+def fDrop(kValues, reynNum, nomDiam, avgVel, grav):
+    #% Get the 3 k values out of the list
+    k1 = kValues[0]
+    kinf = kValues[1]
+    kd = kValues[2]
+
+    #% Do the math
+    bigK = (k1 / reynNum) + kinf * (1 + (kd / (nomDiam ** 0.3)))
+    fittingDrop = bigK * ((avgVel * avgVel) / (2 * grav))
+    return fittingDrop
+</code></pre>
+<div class="dl-row">
+<a class="btn" href="../code/pressure_drop.py" download>Download pressure_drop.py</a>
+<a class="btn" href="../code/pDrop.m" download>Download pDrop.m</a>
+</div>
+<div class="prose">
+<p>The input values in these files are an example, not the aircraft's. They describe 50 m of 4-inch pipe, three identical fittings, a velocity of 3 m/s and the density of propane. With those inputs the script prints <strong>3.0260 psi</strong>. Of the head lost, about 93.5% is straight-pipe friction and about 6.5% is the three fittings.</p>
+</div>
+
+<h2>Run it in your browser</h2>
+<div class="prose">
+<p>This calculator runs the same equations as the script, using the same example values as its starting point. This interactive demonstration was adapted from my original scripts with AI assistance; the downloadable Python and MATLAB files are my original implementation. Change any input and the result updates.</p>
+</div>
+
+<form class="calc" id="calc" novalidate aria-describedby="calc-note">
+<fieldset>
+<legend>Fluid and flow</legend>
+<div class="calc-grid">
+<label>Fluid density (kg/m&sup3;)<input type="number" id="rho" value="493" step="any" inputmode="decimal"></label>
+<label>Average velocity (m/s)<input type="number" id="vel" value="3" step="any" inputmode="decimal"></label>
+<label>Reynolds number<input type="number" id="re" value="306900" step="any" inputmode="decimal"></label>
+<label>Darcy friction factor<input type="number" id="f" value="0.018" step="any" inputmode="decimal"></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Pipe</legend>
+<div class="calc-grid">
+<label>Total straight length (m)<input type="number" id="len" value="50" step="any" inputmode="decimal"></label>
+<label>Inner diameter (m)<input type="number" id="id" value="0.1023" step="any" inputmode="decimal"></label>
+<label>Nominal diameter (in)<input type="number" id="dn" value="4" step="any" inputmode="decimal"></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>One fitting type (3K coefficients, K<sub>d</sub> in in<sup>0.3</sup>)</legend>
+<div class="calc-grid">
+<label>K<sub>1</sub><input type="number" id="k1" value="800" step="any" inputmode="decimal"></label>
+<label>K<sub>&infin;</sub><input type="number" id="kinf" value="0.056" step="any" inputmode="decimal"></label>
+<label>K<sub>d</sub><input type="number" id="kd" value="3.9" step="any" inputmode="decimal"></label>
+<label>Number of these fittings<input type="number" id="count" value="3" step="1" min="0" inputmode="numeric"></label>
+</div>
+</fieldset>
+<div class="calc-actions"><button type="button" id="reset">Reset to the example values</button></div>
+<p class="calc-err" id="calc-err" role="alert"></p>
+<div class="calc-out" aria-live="polite">
+<div class="dp"><span id="out-psi">3.0260</span><small>psi total pressure drop (<span id="out-kpa">20.87</span> kPa)</small></div>
+<div class="share" role="img" aria-label="Share of head loss from straight pipe and from fittings"><span class="s-pipe" id="bar-pipe" style="width:93.5%"></span><span class="s-fit" id="bar-fit" style="width:6.5%"></span></div>
+<dl class="breakdown">
+<div><dt>Straight pipe</dt><dd><span id="out-hf">4.036</span> m of head (<span id="out-pipe-pct">93.5</span>%)</dd></div>
+<div><dt>Fittings</dt><dd><span id="out-hm">0.279</span> m of head (<span id="out-fit-pct">6.5</span>%)</dd></div>
+<div><dt>K per fitting</dt><dd><span id="out-k">0.2027</span></dd></div>
+<div><dt>Total head loss</dt><dd><span id="out-h">4.315</span> m of fluid</dd></div>
+</dl>
+</div>
+<p class="small" id="calc-note" style="margin-top:1.2rem">Example inputs only. These are not the aircraft's values, and the result isn't a validated design number.</p>
+</form>
+
+<h2>Limits and audit notes</h2>
+<div class="prose">
+<p>This is what the script does and doesn't do:</p>
+<ul>
+<li>It estimates pressure loss for specified inputs. It isn't a tank-mass optimizer, and it doesn't size a tank for 10 seconds of burn by itself.</li>
+<li>It treats the flow as steady, single-phase and incompressible at one velocity. It has no elevation change, no tank outlet or injector terms, and no model of the tank pressure falling during a burn.</li>
+<li>The friction factor is an input. It isn't calculated from Reynolds number and pipe roughness.</li>
+<li>I haven't validated its output against measurements.</li>
+</ul>
+</div>
+<details>
+<summary>Three notes from re-checking the example values</summary>
+<div class="prose">
+<p><strong>The example Reynolds number is a water value.</strong> 306,900 is what you get for water (1000 kg/m&sup3;, 1 mPa&middot;s) at 3 m/s in a 0.1023 m pipe, while the example density is propane's 493 kg/m&sup3;. The effect on the answer is tiny, because Re only enters through the <i>K</i><sub>1</sub>/Re term. <i>K</i> is 0.2027 at Re = 306,900 and 0.2007 at Re = 1.4 million. With fittings at 6.5% of the loss, the pressure drop moves by under 0.1%. For a real design the inputs should still be consistent.</p>
+<p><strong>A comment in the code names the wrong unit.</strong> The code comment says K<sub>d</sub> is in mm<sup>0.3</sup>, but the value 3.9 is the inch-based coefficient and the pipe diameter is entered in inches, so the arithmetic is consistent. Published 3K tables list both versions. The coefficients in the example match a row for a flanged or welded 90&deg; long-radius elbow (R/D = 2), given as 3.9 in<sup>0.3</sup> or 10.3 mm<sup>0.3</sup> (<a href="https://neutrium.net/articles/fluid-flow/pressure-loss-from-fittings-3k-method/" rel="noopener">table at Neutrium</a>). Only the comment is misleading. I left the original files as they were.</p>
+<p><strong>Two-phase flow isn't modeled.</strong> The example density is propane's. A liquid stored near its vapor pressure can start to vaporize when the line pressure drops, and this model can't capture that.</p>
+</div>
+</details>
+
+<div class="next"><a href="../projects/mcaw.html">Previous: MCAW thruster</a><a href="../projects/gt-supersonics.html">Next: GT Supersonics work</a></div>
+
+</div></div>
+</main>
+<footer class="site-foot"><div class="page"><span>&copy; <span id="year">2026</span> Jonathan Stancill</span><span>Last updated December 2026</span></div></footer>
+<script src="../js/site.js" defer></script>
+<script src="../js/fuel-calc.js" defer></script>
+</body>
+</html>

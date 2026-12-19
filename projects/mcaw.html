@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCAW thruster case study | Jonathan Stancill</title>
+<meta name="description" content="MCAW, a Magnetically Compounding Accelerator for Watercraft: a two-year independent ISEF project on magnetohydrodynamic propulsion, from Fusion 360 and CFD to printed hardware and bench testing.">
+<meta name="theme-color" content="#f3f5f6">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="page head-inner">
+<a class="brand" href="../index.html">Jonathan Stancill</a>
+<nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../resume.pdf">Résumé</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+
+<div class="proj-head"><div class="page">
+<p class="crumb"><a href="../index.html#work">All projects</a></p>
+<h1>MCAW: a Magnetically Compounding Accelerator for Watercraft</h1>
+<p class="dek">A two-year independent research project on magnetohydrodynamic (MHD) propulsion. Redesign the first-year thruster, build it, and measure whether it does more with less.</p>
+<dl class="titleblock">
+<div><dt>Period</dt><dd>August 2023 to May 2025</dd></div>
+<div><dt>Contribution</dt><dd><span class="scope scope-solo">Solo, independent research</span></dd></div>
+<div><dt>Recognition</dt><dd>ISEF finalist, 2024 and 2025</dd></div>
+<div><dt>Tools</dt><dd>Fusion 360, SimScale, ASA 3D printing, Excel</dd></div>
+</dl>
+</div></div>
+
+<div class="proj-body"><div class="page">
+
+<div class="callout project-summary"><h3>Key result</h3><p><strong>92.6% reduction in prototype mass</strong> (5.38 kg to 398 g), with higher calculated exit velocity at all nine tested power levels from 10 to 90 W.</p><p class="small">Two-year individual research project · ISEF finalist, 2024 and 2025.</p></div>
+<h2>The question</h2>
+<div class="prose">
+<p>An MHD thruster has no propeller or other moving part. Current passes through salt water between two electrodes while a magnet applies a field across the channel. The resulting Lorentz force pushes the water one way, and the reaction pushes the vessel the other.</p>
+<p>My first-year prototype tested whether a drive like that could produce thrust more quietly than current methods. The first prototype weighed 5.38 kg; my second-year work focused on improving the design and reducing mass. The second-year question was whether a better design was possible. Before redesigning anything I planned three changes to try: lighter materials, stronger magnets, and a better shape.</p>
+</div>
+
+<div class="fig-pair">
+<figure>
+<div class="hero-img"><img src="../assets/img/mcaw-render.jpg" width="1037" height="852" alt="Render of the MCAW thruster body: two angled flow channels with a magnet pocket and aluminum electrode sheet visible inside each."></div>
+<figcaption><span class="fig-no">Fig. 1</span>MCAW thruster body, rendered in Fusion 360 (31 January 2025).</figcaption>
+</figure>
+<figure>
+<div class="frame"><img src="../assets/img/mcaw-section.jpg" width="561" height="205" alt="Cross-section drawing of the thruster showing a positive electrode on top, a magnet sealed in the middle, and a negative electrode on the bottom."></div>
+<figcaption><span class="fig-no">Fig. 2</span>Section through the electrode, magnet and electrode stack, Fusion 360 (2 February 2025). The magnet sits in a sealed pocket between the two electrodes.</figcaption>
+</figure>
+</div>
+
+<h2>What I changed from the first-year design</h2>
+<div class="prose">
+<ul>
+<li><strong>Geometry.</strong> I reshaped the thruster so it could be built into a ship's hull.</li>
+<li><strong>Materials.</strong> I replaced the electrode and body materials with the goals of improving durability and reducing mass.</li>
+<li><strong>Component layout.</strong> I rearranged the magnets and electrodes to waste less space and weight.</li>
+<li><strong>Dimensions.</strong> I made the thruster longer, so the water spends more time under the accelerating force.</li>
+</ul>
+<h3>Three design choices and the reasoning behind them</h3>
+<p><strong>Aluminum sheet electrodes.</strong> Low resistance lets more current flow through the water, and aluminum is light.</p>
+<p><strong>Magnets sealed off from the water.</strong> Keeping the N45 magnets in their own pocket means they don't sit in the current path between the electrodes, so more of the current crosses the water.</p>
+<p><strong>A 3D-printed ASA body.</strong> I chose ASA for its chemical resistance and its strength for the weight. The finished unit is light enough to be less dense than water.</p>
+</div>
+
+<h2>How I built and tested it</h2>
+<div class="prose">
+<ol>
+<li>I sketched the design with general specifications and geometry.</li>
+<li>I turned the sketch into a Fusion 360 model.</li>
+<li>I ran the model through CFD in SimScale, aiming for low turbulence.</li>
+<li>I printed the final design in ASA.</li>
+<li>I fixed the aluminum sheets to the printed body and installed the magnets.</li>
+</ol>
+<p>I built the test rigs myself at home, in the garage and the bathroom. For each test I submerged the thruster in water, stepped the supply power from 10 to 90 W, and read the force on a scale placed 5 cm from the end of the thruster. I then calculated the water's exit velocity from that force.</p>
+<p class="small">Materials: aluminum sheet, ASA printed parts, N45 magnets (listed on my poster as 4x0.5x0.25 in), a power supply unit, salt and water.</p>
+</div>
+
+<h2>What the test showed</h2>
+<div class="prose">
+<p>I tested both prototypes over the same 10 to 90 W range. At every power level the MCAW's exit velocity was higher than the first-year prototype's, and the gap grew as power went up. The MCAW also came out much lighter: <strong>5.38 kg to 398 g</strong>, a 92.6% reduction in prototype mass.</p>
+</div>
+<figure>
+<div class="frame"><img src="../assets/img/mcaw-results-figure.png" width="1740" height="690" loading="lazy" alt="Bar chart of water exit velocity in centimeters per second against power supplied from 10 to 90 watts. The MCAW bars are higher than the first-year MHD bars at every power level, reaching 50 centimeters per second at 90 watts."></div>
+<figcaption><span class="fig-no">Fig. 3</span><span class="chip mhd"></span>First-year MHD prototype, <span class="chip mcaw"></span>MCAW. Calculated water exit velocity against power supplied, excerpted from my 2025 ISEF poster. Graph and fits made in Excel (12 April 2025).</figcaption>
+</figure>
+<div class="prose">
+<p>I used empirical exponential trendlines to describe the measured-condition data; these should not be interpreted as a physical model. With exit velocity <em>y</em> in cm/s and power <em>x</em> in W, the fits printed on the poster are:</p>
+</div>
+<div class="eq">
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>First-year MHD:</mtext><mspace width="1em"/><mi>y</mi><mo>=</mo><mn>1.1939</mn><mtext> </mtext><msup><mi>e</mi><mrow><mn>0.0305</mn><mtext> </mtext><mi>x</mi></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>0.9857</mn></mrow><annotation encoding="application/x-tex">\text{First-year MHD:}\quad y = 1.1939\,e^{0.0305\,x}, \qquad R^2 = 0.9857</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">First-year MHD:</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord">1.1939</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.0305</span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.9857</span></span></span></span></span>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>MCAW:</mtext><mspace width="1em"/><mi>y</mi><mo>=</mo><mn>3.1284</mn><mtext> </mtext><msup><mi>e</mi><mrow><mn>0.0323</mn><mtext> </mtext><mi>x</mi></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>0.9847</mn></mrow><annotation encoding="application/x-tex">\text{MCAW:}\quad y = 3.1284\,e^{0.0323\,x}, \qquad R^2 = 0.9847</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">MCAW:</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord">3.1284</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.0323</span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.9847</span></span></span></span></span>
+</div>
+
+<h2>Limits of this data</h2>
+<div class="prose">
+<ul>
+<li>The acoustic performance was a design motivation, but comparative noise performance is not established by the data shown here.</li>
+<li>I didn't measure exit velocity directly. I calculated it from the force on the scale.</li>
+<li>The fits describe nine power levels between 10 and 90 W, with deviations at high power. They are descriptive, not a basis for prediction outside that range.</li>
+<li>All testing was on small models in a home rig. I haven't tested a large-scale unit.</li>
+<li>The input is electrical power from the supply. These results compare exit velocity at equal input, and they aren't an efficiency figure.</li>
+</ul>
+</div>
+
+<h2>Source material</h2>
+<div class="prose">
+<p>This is the poster I made for ISEF 2025. It lists the references I used, including NASA and DTIC reports on MHD propulsion.</p>
+</div>
+<figure>
+<a class="frame" style="display:block" href="../assets/docs/Stancill_Jonathan_ISEF_Poster_2025.pdf"><img src="../assets/img/isef-poster-2025.jpg" width="2200" height="1650" loading="lazy" alt="My ISEF 2025 research poster, The MCAW: a Magnetically Compounding Accelerator for Watercraft, with sections on design analysis, results, conclusion and references."></a>
+<figcaption><span class="fig-no">Poster</span><a href="../assets/docs/Stancill_Jonathan_ISEF_Poster_2025.pdf">Open the full-resolution PDF</a> (265 KB).</figcaption>
+</figure>
+
+<div class="next"><a href="../projects/fuel-system-analysis.html">Next: fuel-line pressure-loss calculator</a><a href="../index.html#work">All projects</a></div>
+
+</div></div>
+</main>
+<footer class="site-foot"><div class="page"><span>&copy; <span id="year">2026</span> Jonathan Stancill</span><span>Last updated December 2026</span></div></footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>
